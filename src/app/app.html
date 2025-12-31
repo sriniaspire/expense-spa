@@ -1,4 +1,6 @@
-<h1>Standalone Angular + Stencil</h1>
-
-    <!-- Use Stencil component -->
-    <add-expense (expenseAdded)="onAdded($event)"></add-expense>
+<h1>Expense Tracker</h1>
+<nav>
+  <a routerLink="/add-expense">Add Expense</a> |
+  <a routerLink="/view-expense">View Expenses</a>
+</nav>
+<router-outlet></router-outlet>
