@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { catchError, Observable, of } from 'rxjs';
 import { ExpenseRecord } from '../model/expense-record.model';
 import { environment } from '../environments/environment';
 
@@ -10,11 +10,20 @@ import { environment } from '../environments/environment';
 export class ExpenseTrackerService {
     private apiUrl = environment.apiUrl;
 
-    constructor(private http: HttpClient) {}
+    constructor(private http: HttpClient) { }
 
+    // getRecords(): Observable<ExpenseRecord[]> {
+    //     return this.http.get<ExpenseRecord[]>(this.apiUrl);
+    // }
     getRecords(): Observable<ExpenseRecord[]> {
-        return this.http.get<ExpenseRecord[]>(this.apiUrl);
+        return this.http.get<ExpenseRecord[]>(this.apiUrl).pipe(
+            catchError(err => {
+                console.error(err);
+                return of([]); // safe fallback
+            })
+        );
     }
+
 
     addRecord(record: ExpenseRecord): Observable<ExpenseRecord> {
         return this.http.post<ExpenseRecord>(this.apiUrl, record);

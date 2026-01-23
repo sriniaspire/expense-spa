@@ -1,6 +1,11 @@
-<h1>Expense Tracker</h1>
-<nav>
-  <a routerLink="/add-expense">Add Expense</a> |
-  <a routerLink="/view-expense">View Expenses</a>
-</nav>
+@if (isLoggedIn()) {
+  <div>
+    <h1>Expense Tracker</h1>
+    <nav>
+      <a routerLink="/add-expense">Add Expense</a> |
+      <a routerLink="/view-expense">View Expenses</a> |
+      <a routerLink="/logout">Logout</a>
+    </nav>
+  </div>
+}
 <router-outlet></router-outlet>
