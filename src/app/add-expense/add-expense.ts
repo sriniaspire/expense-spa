@@ -1,5 +1,5 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { AddExpenseCustomEvent, Expense } from 'expense-ui/loader';
+import type { AddExpenseCustomEvent, Expense } from '@sriniaspire/expense-ui/loader';
 import { ExpenseTrackerService } from '../../service/expense-tracker.service';
 
 @Component({
