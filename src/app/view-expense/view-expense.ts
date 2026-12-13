@@ -1,4 +1,4 @@
-import { Component, OnInit, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Component, OnInit, CUSTOM_ELEMENTS_SCHEMA, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { ExpenseTrackerService } from '../../service/expense-tracker.service';
@@ -10,6 +10,7 @@ import { Observable, tap } from 'rxjs';
   imports: [CommonModule],
   templateUrl: './view-expense.html',
   styleUrl: './view-expense.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class ViewExpense implements OnInit {

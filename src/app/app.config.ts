@@ -2,7 +2,7 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { provideClientHydration, withEventReplay, withNoIncrementalHydration } from '@angular/platform-browser';
 import { tokenInterceptor } from './auth/token-interceptor';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 
@@ -10,10 +10,8 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideClientHydration(withEventReplay()),
-    provideHttpClient(
-      withInterceptors([tokenInterceptor])
-    )
+    provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
+    provideHttpClient(withInterceptors([tokenInterceptor]))
   ]
 };
 
