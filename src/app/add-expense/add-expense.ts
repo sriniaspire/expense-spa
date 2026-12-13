@@ -1,4 +1,4 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, ChangeDetectionStrategy } from '@angular/core';
 import type { AddExpenseCustomEvent, Expense } from '@sriniaspire/expense-ui/loader';
 import { ExpenseTrackerService } from '../../service/expense-tracker.service';
 
@@ -7,6 +7,7 @@ import { ExpenseTrackerService } from '../../service/expense-tracker.service';
   imports: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './add-expense.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './add-expense.css',
 })
 export class AddExpense {
