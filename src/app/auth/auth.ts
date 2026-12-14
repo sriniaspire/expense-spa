@@ -12,23 +12,17 @@ export class AuthService {
     return this.http.post<any>(`${this.apiUrl}/login`, credentials)
       .pipe(
         tap(response => {
-          if (typeof localStorage !== 'undefined') {
-            localStorage.setItem('token', response.token);
-          }
+          localStorage.setItem('token', response.token);
         })
       );
   }
 
   logout() {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.removeItem('token');
-    }
+    localStorage.removeItem('token');
   }
 
   getToken(): string | null {
-    return typeof localStorage !== 'undefined'
-      ? localStorage.getItem('token')
-      : null;
+    return localStorage.getItem('token');
   }
 
   isLoggedIn(): boolean {

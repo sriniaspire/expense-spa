@@ -60,11 +60,6 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
-          "options": {
-            "prebundle": {
-              "exclude": ["@sriniaspire/expense-ui"]
-            }
-          },
           "configurations": {
             "production": {
               "buildTarget": "expense-spa:build:production"
