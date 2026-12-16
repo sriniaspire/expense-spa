@@ -2,9 +2,7 @@ name: CI
 
 on:
   push:
-    branches: 
-    - main
-    - 'Txt/**'
+    branches: [main]
   pull_request:
 
 permissions:
@@ -34,30 +32,21 @@ jobs:
       - run: npm test -- --no-watch
       - run: npm run build
 
-      - name: Set Docker tag
-        run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            TAG="pr-${{ github.event.pull_request.number }}"
-          else
-            TAG="${GITHUB_REF_NAME//\//-}"
-          fi
-          echo "DOCKER_TAG=$TAG" >> $GITHUB_ENV
-
-      - name: Docker image build
-        run: |
-          docker build \
-            --secret id=npm_token,env=NODE_AUTH_TOKEN \
-            -t sriniaspire/expense-spa:${DOCKER_TAG} .
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Docker login
-        if: github.event_name == 'push'
+      - name: docker login
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: docker/login-action@v3
         with:
           username: ${{ vars.DOCKER_USER_NAME }}
           password: ${{ secrets.DOCKER_USER_PASSWORD }}
 
-      - name: Docker image push
-        if: github.event_name == 'push'
-        run: docker push sriniaspire/expense-spa:${DOCKER_TAG}
+      - name: docker image build
+        run: |
+          docker build \
+            --secret id=npm_token,env=NODE_AUTH_TOKEN \
+            -t sriniaspire/expense-spa:gta .
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: docker image push
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker push sriniaspire/expense-spa:gta
