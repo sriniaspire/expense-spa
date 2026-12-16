@@ -1,52 +1,86 @@
+# Workflow name shown in the GitHub Actions interface.
 name: CI
 
+# Define the GitHub events that start this workflow.
 on:
+  # Run the workflow when commits are pushed to the master branch.
   push:
     branches: [master]
+  # Run the workflow for pull requests targeting any branch.
   pull_request:
 
+# Limit the permissions granted to the workflow token.
 permissions:
+  # Allow the workflow to read repository contents.
   contents: read
+  # Allow the workflow to read GitHub Packages.
   packages: read
 
+# Define the jobs that make up this workflow.
 jobs:
+  # Name the build and test job.
   build-and-test:
+    # Use a fresh Ubuntu runner for this job.
     runs-on: ubuntu-latest
+    # Run the following steps in order.
     steps:
+      # Download the repository source code onto the runner.
       - uses: actions/checkout@v4
 
+      # Print the repository files for debugging.
       - name: debug files
         run: ls -la
 
+      # Install and configure Node.js for the build.
       - uses: actions/setup-node@v4
         with:
+          # Use Node.js version 26.
           node-version: 26
+          # Enable npm dependency caching.
           cache: npm
+          # Configure npm to publish or consume GitHub Packages.
           registry-url: https://npm.pkg.github.com
+          # Set the npm package scope to the repository owner.
           scope: "@sriniaspire"
 
+      # Install dependencies exactly as listed in package-lock.json.
       - run: npm ci
         env:
+          # Authenticate npm with the GitHub Actions token.
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # Run the Angular unit tests once without watch mode.
       - run: npm test -- --no-watch
+      # Create a production build of the Angular application.
       - run: npm run build
 
+      # Log in to Docker Hub before building or pushing an image.
       - name: docker login
+        # Only log in for a direct push to the master branch.
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        # Use Docker's official login action.
         uses: docker/login-action@v3
         with:
+          # Read the Docker username from repository variables.
           username: ${{ vars.DOCKER_USER_NAME }}
+          # Read the Docker password from repository secrets.
           password: ${{ secrets.DOCKER_USER_PASSWORD }}
 
+      # Build the Docker image for the expense SPA.
       - name: docker image build
         run: |
+          # Build using the Dockerfile in the repository root, pass the GitHub token
+          # as a build secret, and tag the image with the GTA release name.
           docker build \
             --secret id=npm_token,env=NODE_AUTH_TOKEN \
             -t sriniaspire/expense-spa:gta .
         env:
+          # Provide the GitHub token to npm during the Docker build.
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # Push the tagged Docker image to Docker Hub.
       - name: docker image push
+        # Only push for a direct push to the master branch.
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        # Upload the GTA-tagged expense SPA image.
         run: docker push sriniaspire/expense-spa:gta
