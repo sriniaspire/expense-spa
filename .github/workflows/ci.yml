@@ -47,3 +47,10 @@ jobs:
       - name: docker image push
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         run: docker push sriniaspire/expense-spa:gta
+      - name: debug files
+        run: |
+          pwd
+          ls -la
+          git rev-parse --show-toplevel
+          git ls-files Dockerfile
+          test -f Dockerfile && echo "Dockerfile exists" || echo "Dockerfile missing"
