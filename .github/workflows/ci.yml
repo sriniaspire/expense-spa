@@ -43,10 +43,10 @@ jobs:
         run: |
           docker build \
             --secret id=npm_token,env=NODE_AUTH_TOKEN \
-            -t sriniaspire/expense-spa:${{ github.ref_name }} .
+            -t sriniaspire/expense-spa:gta .
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: docker image push
         if: github.event_name == 'push'
-        run: docker push sriniaspire/expense-spa:${{ github.ref_name }}
+        run: docker push sriniaspire/expense-spa:gta
