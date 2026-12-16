@@ -1,22 +1,18 @@
-# Build stage
+# syntax=docker/dockerfile:1
+
+# ---------- Stage 1: build ----------
 FROM node:22-alpine AS build
-
 WORKDIR /app
-
-COPY package*.json ./
-COPY .npmrc .npmrc
-
-RUN --mount=type=secret,id=npm_token,env=NODE_AUTH_TOKEN npm ci
-
+COPY package*.json .npmrc ./
+RUN --mount=type=secret,id=npm_token \
+    NODE_AUTH_TOKEN=$(cat /run/secrets/npm_token) npm ci
 COPY . .
-
 RUN npm run build
 
-# Production stage
+# ---------- Stage 2: serve ----------
 FROM nginx:alpine
-
-COPY --from=build /app/dist /usr/share/nginx/html
-
+RUN rm -rf /usr/share/nginx/html/*
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist/expense-spa/browser /usr/share/nginx/html
+RUN [ -f /usr/share/nginx/html/index.csr.html ] && mv /usr/share/nginx/html/index.csr.html /usr/share/nginx/html/index.html || true
 EXPOSE 80
-
-CMD ["nginx", "-g", "daemon off;"]
