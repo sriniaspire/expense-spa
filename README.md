@@ -1,59 +1,63 @@
-# ExpenseSpa
+# Expense SPA
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.3.
+Expense SPA is an Angular single-page application for signing in and managing expense records. It uses the `@sriniaspire/expense-ui` web components for expense entry and Angular routing, authentication guards, and an HTTP interceptor for protected API requests.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- Login with JWT authentication
+- Protected add-expense and view-expense routes
+- Create, list, update, and delete expense records
+- Bearer-token HTTP authentication
+- Angular SSR support
 
-```bash
-ng serve
-```
+## Prerequisites
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Node.js
+- npm
+- A running expense API at `http://localhost:5000`
 
-## Code scaffolding
+The frontend expects the following API endpoints:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- `POST http://localhost:5000/api/auth/login`
+- `GET http://localhost:5000/ExpenseRecords`
+- `POST http://localhost:5000/ExpenseRecords`
+- `PUT http://localhost:5000/ExpenseRecords/{id}`
+- `DELETE http://localhost:5000/ExpenseRecords/{id}`
 
-```bash
-ng generate component component-name
-```
+## Getting started
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Install dependencies:
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Start the development server:
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
+Open `http://localhost:4200/`. The expense API must be available on port `5000`.
 
-For end-to-end (e2e) testing, run:
+## Configuration
+
+The development API URLs are configured in:
+
+- `src/environments/environment.ts`
+- `src/app/auth/auth.ts`
+
+Update these values when the backend runs at another host or port.
+
+## Scripts
 
 ```bash
-ng e2e
+npm start       # Start the Angular development server
+npm run build   # Build the application
+npm test        # Run unit tests with Vitest
+npm run watch   # Rebuild during development on file changes
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## License
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
