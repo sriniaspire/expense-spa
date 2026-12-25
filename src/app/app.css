@@ -1,28 +1,61 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+:host > div {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 0;
+}
+
 nav {
-  background-color: #f0f0f0;
-  padding: 10px;
   display: flex;
-  gap: 15px;
-  justify-content: center;
-  border-radius: 5px;
-  margin-bottom: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 14px rgb(15 23 42 / 5%);
+  margin-bottom: 1.5rem;
 }
 
 nav a {
+  display: inline-block;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.5rem;
+  color: #475569;
+  font-size: 0.95rem;
+  font-weight: 600;
   text-decoration: none;
-  color: #333;
-  font-weight: bold;
-  padding: 5px 10px;
-  border-radius: 3px;
-  transition: background-color 0.3s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 nav a:hover {
-  background-color: #ddd;
-  text-decoration: underline;
+  background: #f1f5f9;
+  color: #0f766e;
 }
 
 h1 {
-  text-align: center;
-  color: #333;
+  margin: 0 0 1.25rem;
+  color: #0f172a;
+  font-size: 1.8rem;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 600px) {
+  :host > div {
+    padding: 1.25rem 1rem 0;
+  }
+
+  nav {
+    gap: 0.25rem;
+  }
+
+  nav a {
+    padding: 0.6rem 0.7rem;
+    font-size: 0.875rem;
+  }
 }

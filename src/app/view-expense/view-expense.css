@@ -1,0 +1,62 @@
+:host {
+  display: block;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 1.5rem 2rem;
+}
+
+.expense-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+button {
+  min-height: 42px;
+  padding: 0.65rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+button:focus-visible {
+  outline: 3px solid rgb(20 184 166 / 35%);
+  outline-offset: 2px;
+}
+
+.primary {
+  background: #0f766e;
+  color: #fff;
+}
+
+.primary:hover {
+  background: #115e59;
+}
+
+.secondary {
+  background: #fff;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.secondary:hover {
+  background: #f1f5f9;
+}
+
+expense-grid {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  :host {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .expense-actions button {
+    flex: 1 1 auto;
+  }
+}

@@ -1,5 +1,7 @@
-<button (click)="addExpense()">Create Expense</button>
-<button (click)="loadExpenses()">Refresh Expenses</button>
+<div class="expense-actions">
+  <button class="primary" (click)="addExpense()">Create Expense</button>
+  <button class="secondary" (click)="loadExpenses()">Refresh Expenses</button>
+</div>
 @if (records$ | async; as expenses) {
   <expense-grid [expenses]="expenses"></expense-grid>
 }
