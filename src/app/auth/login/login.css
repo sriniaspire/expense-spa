@@ -59,7 +59,7 @@
 button {
   width: 100%;
   padding: 11px;
-  background: #667eea;
+  background: #0f766e;
   border: none;
   border-radius: 6px;
   color: white;
@@ -70,7 +70,7 @@ button {
 }
 
 button:hover {
-  background: #5a67d8;
+  background: #115e59;
 }
 
 button:disabled {
@@ -78,19 +78,3 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Footer */
-.footer-text {
-  text-align: center;
-  margin-top: 20px;
-  font-size: 14px;
-}
-
-.footer-text a {
-  color: #667eea;
-  text-decoration: none;
-  margin-left: 5px;
-}
-
-.footer-text a:hover {
-  text-decoration: underline;
-}
